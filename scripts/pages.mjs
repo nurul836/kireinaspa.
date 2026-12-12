@@ -66,7 +66,10 @@ if (deployment.router === 'browser') {
   }
   await writeFile('dist/404.html',render('404',...pages['404']))
   const redirects = Object.entries(legacy).map(([from,to]) => 'RewriteRule ^' + from + '/?$ /' + to + '/ [R=301,L]')
-  await writeFile('dist/.htaccess',['DirectoryIndex index.html','ErrorDocument 404 /404.html','RewriteEngine On',...redirects,
+  await writeFile('dist/.htaccess',['DirectoryIndex index.html','ErrorDocument 404 /404.html','RewriteEngine On',
+    'RewriteCond %{HTTP_HOST} ^www[.]kireinaspa[.]co[.]nz$ [NC]',
+    'RewriteRule ^ https://kireinaspa.co.nz%{REQUEST_URI} [R=301,L]',
+    ...redirects,
     'RewriteCond %{REQUEST_FILENAME} -f [OR]',
     'RewriteCond %{REQUEST_FILENAME} -d',
     'RewriteRule ^ - [L]',
